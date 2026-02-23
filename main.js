@@ -1,6 +1,7 @@
 let pages = [];
 
-const data_url = "";
+const data_url =
+  "https://raw.githubusercontent.com/098orin/michi_matome_crawler/refs/heads/master/index.json";
 
 const listEl = document.getElementById("list");
 const iframe = document.getElementById("iframe");
