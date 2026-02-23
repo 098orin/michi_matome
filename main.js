@@ -38,12 +38,27 @@ function renderList(items) {
     }
     div.innerHTML = `<strong>${page.title}</strong><br>${page.description || ""}`;
     div.onclick = () => {
-      iframe.src = page.url;
+      loadPage(page.url);
       markRead(page.id);
       renderRelated(page);
     };
     listEl.appendChild(div);
   });
+}
+
+function loadPage(url) {
+  // Show loader
+  loader.style.display = "flex";
+  iframe.style.display = "none";
+
+  // Set iframe src
+  iframe.src = url.replace("http", "https");
+
+  // Wait for iframe to load
+  iframe.onload = () => {
+    loader.style.display = "none";
+    iframe.style.display = "block";
+  };
 }
 
 // Mark page as read

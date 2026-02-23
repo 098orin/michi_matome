@@ -18,6 +18,21 @@
     body.dark { background: #121212; color: #eee; }
     body.dark #sidebar { border-color: #444; }
     body.dark .item:hover { background-color: #333; }
+
+    #loader {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #555;
+      background: #f9f9f9;
+    }
+    body.dark #loader {
+      color: #eee;
+      background: #121212;
+    }
   </style>
 </head>
 <body>
@@ -27,6 +42,7 @@
       <div id="list"></div>
     </div>
     <div id="main">
+      <div id="loader">読み込み中...</div>
       <iframe id="iframe" src=""></iframe>
     </div>
     <script src="main.js"></script>
